@@ -1,0 +1,10 @@
+﻿{% extends 'clinic/base.html' %}
+{% block content %}
+<div class="page-hero">
+  <div><span class="section-kicker">Inventory AI</span><h1>Inventory Forecasts</h1><p>Review 7, 14, and 30 day demand predictions with confidence and order guidance.</p></div>
+  <a class="btn btn-primary" href="?refresh=1">Refresh Forecasts</a>
+</div>
+<section class="panel"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Medicine</th><th>Period</th><th>Predicted Qty</th><th>Confidence</th><th>Trend</th><th>Action</th></tr></thead><tbody>
+{% for f in forecasts %}<tr><td>{{ f.medicine.medicine_name }}</td><td>{{ f.forecast_period_days }} days</td><td>{{ f.predicted_quantity }}</td><td>{{ f.confidence_percentage }}%</td><td>{{ f.trend_direction }}</td><td><strong>{{ f.recommended_action }}</strong></td></tr>{% empty %}<tr><td colspan="6">No forecasts yet. Refresh to generate predictions.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

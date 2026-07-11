@@ -1,0 +1,37 @@
+﻿{% extends 'clinic/base.html' %}
+{% block content %}
+<div class="page-hero">
+  <div>
+    <span class="section-kicker">Clinic Operations</span>
+    <h1>Clinic Dashboard</h1>
+    <p>Daily consultations, inventory alerts, student care, and health signals in one view.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-light" href="{% url 'student_list' %}">Find Student</a>
+    <a class="btn btn-primary" href="{% url 'consultation_create' %}">New Consultation</a>
+  </div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><div class="metric"><span>Total Students</span><strong>{{ student_count }}</strong><small>active health files</small></div></div>
+  <div class="col-6 col-lg-3"><div class="metric success"><span>Consultations</span><strong>{{ today_count }}</strong><small>recorded today</small></div></div>
+  <div class="col-6 col-lg-3"><div class="metric warn"><span>Low Stock</span><strong>{{ low_stock_count }}</strong><small>need review</small></div></div>
+  <div class="col-6 col-lg-3"><div class="metric danger"><span>Expired</span><strong>{{ expired_count }}</strong><small>blocked from use</small></div></div>
+</div>
+{% if alerts %}
+<div class="alert alert-danger alert-elevated"><strong>Outbreak signal:</strong> {% for alert in alerts %}{{ alert.symptom }} rose to {{ alert.recent }} recent cases. {% endfor %}</div>
+{% endif %}
+<div class="row g-3">
+  <div class="col-lg-7">
+    <section class="panel"><div class="panel-heading"><div><span class="section-kicker">Care Log</span><h2>Recent Consultations</h2></div><a href="{% url 'consultation_report_csv' %}">Export CSV</a></div>
+      <div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Date</th><th>Student</th><th>Complaint</th><th>Treatment</th></tr></thead><tbody>
+      {% for c in recent_consultations %}<tr><td>{{ c.consultation_date }}</td><td>{{ c.student.full_name }}</td><td>{{ c.chief_complaint }}</td><td>{{ c.treatment_provided|truncatechars:45 }}</td></tr>{% empty %}<tr><td colspan="4">No consultations yet.</td></tr>{% endfor %}
+      </tbody></table></div>
+    </section>
+  </div>
+  <div class="col-lg-5">
+    <section class="panel"><div class="panel-heading"><div><span class="section-kicker">Inventory AI</span><h2>Forecast Cards</h2></div><a href="{% url 'forecasts' %}">View all</a></div>
+      {% for f in forecasts %}<div class="forecast-row"><span>{{ f.medicine.medicine_name }} <small>{{ f.forecast_period_days }} days</small></span><strong>{{ f.recommended_action }}</strong></div>{% empty %}<p class="text-muted">Open Forecasts and refresh predictions.</p>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

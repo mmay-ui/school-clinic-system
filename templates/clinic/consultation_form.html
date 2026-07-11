@@ -1,0 +1,13 @@
+﻿{% extends 'clinic/base.html' %}
+{% block content %}
+<div class="page-hero">
+  <div><span class="section-kicker">Care Entry</span><h1>New Consultation</h1><p>Record complaint details, vital signs, medicine, and guardian notification.</p></div>
+</div>
+<form method="post" class="row g-3">{% csrf_token %}
+  <div class="col-lg-6"><section class="panel"><h2 class="h5">Consultation</h2>{{ consultation_form.as_p }}</section></div>
+  <div class="col-lg-6"><section class="panel"><h2 class="h5">Vital Signs</h2>{{ vital_form.as_p }}</section></div>
+  {% if can_dispense %}<div class="col-lg-6"><section class="panel"><h2 class="h5">Medicine</h2>{{ dispense_form.as_p }}</section></div>{% endif %}
+  <div class="col-lg-6"><section class="panel"><h2 class="h5">Parent Notification</h2>{{ notify_form.as_p }}</section></div>
+  <div class="col-12"><button class="btn btn-primary">Save Consultation</button></div>
+</form>
+{% endblock %}

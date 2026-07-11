@@ -1,0 +1,11 @@
+﻿{% extends 'clinic/base.html' %}
+{% block content %}
+<div class="page-hero">
+  <div><span class="section-kicker">Student Record</span><h1>{{ student.full_name }}</h1><p>{{ student.student_id_number }} / {{ student.grade_class }} / Age {{ student.age }}</p></div>
+  <a class="btn btn-light" href="{% url 'student_record_pdf' student.pk %}">Download PDF</a>
+</div>
+<div class="row g-3">
+  <div class="col-lg-4"><section class="panel"><h2 class="h5">Profile</h2><p>{{ student.home_address }}</p><p>{{ student.contact_number }}</p><h3 class="h6">Guardians</h3>{% for g in student.guardians.all %}<p class="mb-1">{{ g.full_name }} - {{ g.relationship }} - {{ g.contact_number }}</p>{% empty %}<p class="text-muted">No guardians saved.</p>{% endfor %}</section></div>
+  <div class="col-lg-8"><section class="panel"><h2 class="h5">Consultation History</h2><div class="table-responsive"><table class="table app-table"><thead><tr><th>Date</th><th>Complaint</th><th>Symptoms</th><th>Treatment</th></tr></thead><tbody>{% for c in student.consultations.all %}<tr><td>{{ c.consultation_date }}</td><td>{{ c.chief_complaint }}</td><td>{{ c.symptoms_reported }}</td><td>{{ c.treatment_provided }}</td></tr>{% empty %}<tr><td colspan="4">No consultations yet.</td></tr>{% endfor %}</tbody></table></div></section></div>
+</div>
+{% endblock %}

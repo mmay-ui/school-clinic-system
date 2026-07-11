@@ -1,0 +1,10 @@
+﻿{% extends 'clinic/base.html' %}
+{% block content %}
+<div class="page-hero">
+  <div><span class="section-kicker">Secure Access</span><h1>Record Requests</h1><p>Submit, review, approve, and audit student health record requests.</p></div>
+</div>
+{% if form %}<section class="panel narrow mb-3"><h2 class="h5">Request My Records</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Submit Request</button></form></section>{% endif %}
+<section class="panel"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Student</th><th>Type</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>
+{% for r in requests %}<tr><td>{{ r.student.full_name }}</td><td>{{ r.get_request_type_display }}</td><td>{{ r.get_request_status_display }}</td><td>{{ r.submission_date }}</td><td>{% if r.request_status == 'PENDING' and not form %}<a class="btn btn-sm btn-success" href="{% url 'decide_record_request' r.pk 'approve' %}">Approve</a> <a class="btn btn-sm btn-outline-danger" href="{% url 'decide_record_request' r.pk 'reject' %}">Reject</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No requests.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

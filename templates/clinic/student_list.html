@@ -1,0 +1,11 @@
+﻿{% extends 'clinic/base.html' %}
+{% block content %}
+<div class="page-hero">
+  <div><span class="section-kicker">Health Records</span><h1>Students</h1><p>Search active student profiles and open complete clinic records.</p></div>
+  <a class="btn btn-primary" href="{% url 'student_create' %}">Add Student</a>
+</div>
+<form class="row g-2 mb-3"><div class="col-md-6"><input class="form-control" name="q" value="{{ query }}" placeholder="Search student name"></div><div class="col-auto"><button class="btn btn-outline-primary">Search</button></div></form>
+<section class="panel"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Name</th><th>ID</th><th>Grade</th><th>Age</th><th></th></tr></thead><tbody>
+{% for s in students %}<tr><td>{{ s.full_name }}</td><td>{{ s.student_id_number }}</td><td>{{ s.grade_class }}</td><td>{{ s.age }}</td><td><a class="btn btn-sm btn-outline-primary" href="{% url 'student_detail' s.pk %}">Open</a></td></tr>{% empty %}<tr><td colspan="5">No students found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

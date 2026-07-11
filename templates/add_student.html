@@ -1,0 +1,82 @@
+{% extends 'clinic/base.html' %}
+<form method="post">
+  {% csrf_token %}
+
+  <div class="form-group">
+    <label>Full name:</label>
+    {{ student_form.full_name }}
+    {{ student_form.full_name.errors }}
+  </div>
+
+  <div class="form-group">
+    <label>Date of birth:</label>
+    {{ student_form.date_of_birth }}
+    {{ student_form.date_of_birth.errors }}
+  </div>
+
+  <div class="form-group">
+    <label>Gender:</label>
+    {{ student_form.gender }}
+    {{ student_form.gender.errors }}
+  </div>
+
+  <div class="form-group">
+    <label>Grade class:</label>
+    {{ student_form.grade_class }}
+    {{ student_form.grade_class.errors }}
+  </div>
+
+  <div class="form-group">
+    <label>Student id number:</label>
+    {{ student_form.student_id_number }}
+    {{ student_form.student_id_number.errors }}
+  </div>
+
+  <div class="form-group">
+    <label>Contact number:</label>
+    {{ student_form.contact_number }}
+    {{ student_form.contact_number.errors }}
+  </div>
+
+  <!-- ✅ DITO LALABAS ANG HOME ADDRESS -->
+  <div class="form-group">
+    <label>Home address:</label>
+    {{ student_form.home_address }}
+    {{ student_form.home_address.errors }}
+  </div>
+
+  <!-- ✅ PARENT/GUARDIAN SECTION - WALA TALAGA DATI KAYO -->
+  <div style="margin-top:20px; padding:15px; border:1px solid #ccc; border-radius:6px;">
+    <h4>Parent / Guardian Information</h4>
+
+    <div class="form-group">
+      <label>Full Name:</label>
+      {{ guardian_form.full_name }}
+      {{ guardian_form.full_name.errors }}
+    </div>
+
+    <div class="form-group">
+      <label>Relationship:</label>
+      {{ guardian_form.relationship }}
+      {{ guardian_form.relationship.errors }}
+    </div>
+
+    <div class="form-group">
+      <label>Contact Number:</label>
+      {{ guardian_form.contact_number }}
+      {{ guardian_form.contact_number.errors }}
+    </div>
+
+    <div class="form-group">
+      <label>Email (optional):</label>
+      {{ guardian_form.email }}
+    </div>
+
+    <div class="form-group">
+      <label>Guardian Address:</label>
+      {{ guardian_form.home_address }}
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary mt-3">Save</button>
+</form>

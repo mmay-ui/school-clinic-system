@@ -1,0 +1,19 @@
+﻿{% extends 'clinic/base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <section class="login-panel">
+    <div class="auth-brand"><span class="brand-mark">+</span><span>School Clinic</span></div>
+    <h1>Welcome Back</h1>
+    <p class="text-muted">Sign in to manage student care, inventory, and clinic reports.</p>
+    <form method="post" class="vstack gap-3">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary w-100">Sign in</button>
+    </form>
+    <p class="text-center mt-3 mb-0">
+      No account yet? <a href="{% url 'signup' %}">Create a student account</a>
+    </p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+﻿{% extends 'clinic/base.html' %}
+{% block content %}
+<div class="page-hero">
+  <div><span class="section-kicker">Stock Control</span><h1>Inventory</h1><p>Track medicines, stock levels, expiration dates, and export reports.</p></div>
+  <div class="hero-actions"><a class="btn btn-light" href="{% url 'inventory_report_excel' %}">Export Excel</a><a class="btn btn-primary" href="{% url 'inventory_create' %}">Add Medicine</a></div>
+</div>
+<section class="panel"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Medicine</th><th>Category</th><th>Qty</th><th>Threshold</th><th>Expiration</th><th>Status</th></tr></thead><tbody>
+{% for i in items %}<tr><td>{{ i.medicine_name }}</td><td>{{ i.category_type }}</td><td>{{ i.current_quantity }} {{ i.unit_measurement }}</td><td>{{ i.min_threshold }} / {{ i.max_capacity }}</td><td>{{ i.expiration_date }}</td><td><span class="status {{ i.status|slugify }}">{{ i.status }}</span></td></tr>{% empty %}<tr><td colspan="6">No inventory items yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
